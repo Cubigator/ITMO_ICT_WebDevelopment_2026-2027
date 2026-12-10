@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Реализация - Web-программирование — Чуприн Сергей, K3339</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u0420\u0435\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f";
+        var mkdocs_page_input_path = "lr_4/implementation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Web-программирование — Чуприн Сергей, K3339
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Главная</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №1</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/">Описание</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task1/">Задание 1 - UDP</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task2/">Задание 2 - Вычисления через TCP</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task3/">Задание 3 - Раздача HTML-страницы</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task4/">Задание 4 - Многопользовательский чат</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task5/">Задание 5 - Веб-сервер (GET/POST)</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №2</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_2/">Описание</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_2/models/">Модель данных</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_2/interfaces/">Интерфейсы</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №3</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/">Описание</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/models/">Модель данных</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/implementation/">Реализация</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/interfaces/">Интерфейсы API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №4</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Описание</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Реализация</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Архитектура приложения</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">Авторизация и доступ</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#crud">Каталог и общий компонент CRUD</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">Читатели, экземпляры и выдачи</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">Аналитика, отчёт и ошибки</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cors">CORS</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../interfaces/">Интерфейсы</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../verification/">Проверка работы</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Web-программирование — Чуприн Сергей, K3339</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Лабораторная работа №4</li>
+      <li class="breadcrumb-item active">Реализация</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Cubigator/ITMO_ICT_WebDevelopment_2026-2027/edit/master/docs/lr_4/implementation.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="_1">Реализация<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">Архитектура приложения<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Клиент находится в <code>lr_4/library-frontend</code>. Это одностраничное приложение: Vue Router переключает страницы внутри <code>App.vue</code>, а данные загружаются из API без перезагрузки документа. <code>App.vue</code> содержит верхнюю панель, боковое меню и область <code>router-view</code>. Панели навигации отображаются после входа.</p>
+<table>
+<thead>
+<tr>
+<th>Файл или папка в <code>src</code></th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.js</code></td>
+<td>Создание приложения и подключение Pinia, роутера и Vuetify</td>
+</tr>
+<tr>
+<td><code>router/index.js</code></td>
+<td>Маршруты и проверка наличия токена при переходах</td>
+</tr>
+<tr>
+<td><code>api/index.js</code></td>
+<td>Общий экземпляр Axios и заголовок авторизации</td>
+</tr>
+<tr>
+<td><code>stores/auth.js</code></td>
+<td>Токен, вход и выход из аккаунта</td>
+</tr>
+<tr>
+<td><code>plugins/vuetify.js</code></td>
+<td>Компоненты, директивы, светлая тема и стили Vuetify</td>
+</tr>
+<tr>
+<td><code>components/CrudTable.vue</code></td>
+<td>Таблица и формы для каталога и читальных залов</td>
+</tr>
+<tr>
+<td><code>views</code></td>
+<td>Страницы приложения и запросы для конкретных операций</td>
+</tr>
+<tr>
+<td><code>utils/apiErrors.js</code></td>
+<td>Преобразование ошибок API в текст для пользователя</td>
+</tr>
+</tbody>
+</table>
+<p>В компонентах используется Composition API с <code>&lt;script setup&gt;</code>. Изменяемые данные хранятся в <code>ref</code>, а производные списки и подписи рассчитываются через <code>computed</code>. Начальная загрузка выполняется в <code>onMounted</code>.</p>
+<p>Клиент отправляет HTTP-запросы в DRF. Сериализаторы проверяют входные данные, а сервисы в <code>lr_3/library/services.py</code> выполняют выдачу, возврат, перевод и другие библиотечные операции. Сохранение данных, транзакции и расчёт аналитики остаются на сервере.</p>
+<h2 id="_3">Авторизация и доступ<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>При входе Pinia вызывает <code>POST /auth/token/login/</code>. Полученный <code>auth_token</code> записывается в состояние хранилища и в <code>localStorage</code> под ключом <code>token</code>. Поэтому после обновления страницы токен сохраняется. Общий клиент Axios добавляет его к запросам:</p>
+<pre><code class="language-javascript">api.interceptors.request.use((config) =&gt; {
+  const token = localStorage.getItem('token')
+
+  if (token) {
+    config.headers.Authorization = `Token ${token}`
+  }
+
+  return config
+})
+</code></pre>
+<p>API использует обычный токен Djoser, а не JWT. При выходе вызывается <code>/auth/token/logout/</code>, после чего локальный токен очищается даже при ошибке запроса.</p>
+<p>В маршрутах страницы приложения помечены <code>requiresAuth</code>, а вход и регистрация — <code>guestOnly</code>. Проверка перед переходом выглядит так:</p>
+<pre><code class="language-javascript">router.beforeEach((to) =&gt; {
+  const auth = useAuthStore()
+
+  if (to.meta.requiresAuth &amp;&amp; !auth.isAuthenticated) {
+    return '/login'
+  }
+
+  if (to.meta.guestOnly &amp;&amp; auth.isAuthenticated) {
+    return '/'
+  }
+})
+</code></pre>
+<p>Эта проверка учитывает только наличие токена. Его действительность и права сотрудника проверяет сервер. На главной странице для ответов 401 и 403 предусмотрены отдельные сообщения.</p>
+<h2 id="crud">Каталог и общий компонент CRUD<a class="headerlink" href="#crud" title="Permanent link">&para;</a></h2>
+<p><code>CrudTable</code> получает название, путь API и описание полей через <code>props</code>. В каталоге один компонент используется для книг, авторов, издательств и категорий. При переключении вкладки меняется <code>key</code>, поэтому таблица создаётся заново и загружает нужную коллекцию. Страница залов использует этот же компонент.</p>
+<p>Для связанных полей отдельно загружаются справочники. В таблице идентификаторы заменяются названиями, а в форме показываются селекторы. Например, поле авторов книги допускает выбор нескольких записей:</p>
+<pre><code class="language-javascript">{
+  key: 'authors',
+  label: 'Авторы',
+  source: 'api/authors/',
+  multiple: true,
+}
+</code></pre>
+<p>Создание выполняется через <code>POST</code>, редактирование — через <code>PATCH</code>, удаление — через <code>DELETE</code> с подтверждением. Перед отправкой компонент проверяет заполнение полей и диапазоны целых чисел. После успешной операции коллекция загружается повторно. Поиск, сортировка и разбиение таблиц на страницы выполняются на клиенте средствами <code>v-data-table</code>.</p>
+<h2 id="_4">Читатели, экземпляры и выдачи<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Страницы библиотечных операций используют отдельные формы. Для определения текущего зала читателя или экземпляра клиент находит запись истории с <code>end_date === null</code>. История выбранного объекта показывается под таблицей.</p>
+<p>При выдаче список читателей ограничен теми, у кого есть действующее закрепление за залом. В список экземпляров попадают несписанные экземпляры с действующим закреплением и без открытой выдачи. Запрос передаёт серверу только идентификаторы:</p>
+<pre><code class="language-javascript">await api.post('api/loans/issue/', {
+  reader: selectedReader.value,
+  book_copy: selectedCopy.value,
+})
+</code></pre>
+<p>Сервер повторно проверяет возможность выдачи. Клиентская фильтрация нужна для удобства выбора и не заменяет серверные проверки. После выдачи или возврата страница обновляет списки. На странице экземпляров перевод и списание доступны только для статуса «Доступен».</p>
+<h2 id="_5">Аналитика, отчёт и ошибки<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Независимые запросы внутри страниц объединены через <code>Promise.all</code>. Например, аналитика одновременно получает просрочивших читателей, читателей с редкими книгами, число читателей младше 20 лет, статистику образования и список для выбора читателя.</p>
+<p>Месячный отчёт запрашивается с параметрами <code>year</code> и <code>month</code>. Сервер возвращает ежедневные значения и число записанных за месяц читателей. Выбор зала фильтрует уже загруженную ежедневную статистику без нового запроса. Для текущего месяца сервер формирует данные по сегодняшний день, будущий месяц отклоняется.</p>
+<p>Состояния <code>loading</code>, <code>busy</code> и <code>ready</code> управляют индикаторами и доступностью действий. Ошибки полей API преобразуются функцией <code>getApiError</code> и выводятся в <code>v-alert</code>. При отсутствии ответа сервера показывается сообщение о проблеме соединения.</p>
+<h2 id="cors">CORS<a class="headerlink" href="#cors" title="Permanent link">&para;</a></h2>
+<p>В <code>lr_3/config/settings.py</code> подключён <code>corsheaders</code>, а <code>CorsMiddleware</code> стоит перед <code>CommonMiddleware</code>. Разрешены источники <code>http://localhost:5173</code> и <code>http://127.0.0.1:5173</code>. Это позволяет клиенту Vite обращаться к серверу на порту 8000 с заголовком <code>Authorization</code>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Описание"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../interfaces/" class="btn btn-neutral float-right" title="Интерфейсы">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Cubigator/ITMO_ICT_WebDevelopment_2026-2027" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../interfaces/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

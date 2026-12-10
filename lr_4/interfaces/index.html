@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Интерфейсы - Web-программирование — Чуприн Сергей, K3339</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u0418\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u044b";
+        var mkdocs_page_input_path = "lr_4/interfaces.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Web-программирование — Чуприн Сергей, K3339
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Главная</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №1</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/">Описание</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task1/">Задание 1 - UDP</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task2/">Задание 2 - Вычисления через TCP</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task3/">Задание 3 - Раздача HTML-страницы</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task4/">Задание 4 - Многопользовательский чат</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_1/task5/">Задание 5 - Веб-сервер (GET/POST)</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №2</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_2/">Описание</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_2/models/">Модель данных</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_2/interfaces/">Интерфейсы</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №3</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/">Описание</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/models/">Модель данных</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/implementation/">Реализация</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../lr_3/interfaces/">Интерфейсы API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Лабораторная работа №4</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Описание</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../implementation/">Реализация</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Интерфейсы</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Запуск</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">Страницы приложения</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">Учётная запись и каталог</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">Библиотечные операции</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_6">Аналитика и отчёт</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../verification/">Проверка работы</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Web-программирование — Чуприн Сергей, K3339</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Лабораторная работа №4</li>
+      <li class="breadcrumb-item active">Интерфейсы</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Cubigator/ITMO_ICT_WebDevelopment_2026-2027/edit/master/docs/lr_4/interfaces.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="_1">Интерфейсы<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">Запуск<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Сначала нужно подготовить PostgreSQL и запустить сервер из <code>lr_3</code>. Подключение базы, миграции и создание суперпользователя описаны в <a href="../../lr_3/interfaces/">инструкции ЛР3</a>. Для текущей версии сервера дополнительно требуется <code>django-cors-headers</code>. Полный набор прямых зависимостей для запуска API:</p>
+<pre><code class="language-bash">python -m pip install Django djangorestframework djoser 'psycopg[binary]' python-dotenv django-cors-headers
+</code></pre>
+<p>Команду нужно выполнять в виртуальном окружении бэкенда. Зависимости сервера пока не закреплены отдельным файлом, поэтому это перечень пакетов для установки, а не воспроизводимое окружение с точными версиями.</p>
+<p>Для фронтенда нужен Node.js, соответствующий <code>engines.node</code> в <code>package.json</code>: <code>^22.18.0 || &gt;=24.12.0</code>. Команды выполняются из корня репозитория:</p>
+<pre><code class="language-bash">cd students/K3339/Chuprin_Sergey/lr_4/library-frontend
+npm ci
+npm run dev -- --port 5173 --strictPort
+</code></pre>
+<p>Приложение открывается по адресу <code>http://localhost:5173</code>. Фиксация порта нужна, потому что CORS настроен именно для 5173. Адрес API задан в <code>src/api/index.js</code>: <code>http://127.0.0.1:8000/</code>. Переменная окружения для его переопределения не реализована.</p>
+<p>Для работы с библиотекой можно войти аккаунтом, созданным через <code>createsuperuser</code>. Если аккаунт зарегистрирован через сайт, администратор должен отдельно выдать ему права сотрудника в Django admin. До этого доступны профиль, изменение почты и пароля, но библиотечные запросы возвращают 403.</p>
+<pre><code class="language-bash">npm run build
+npm run preview -- --port 5173 --strictPort
+</code></pre>
+<p>Сборка сохраняется в <code>dist</code>, а <code>preview</code> позволяет проверить её локально. Бэкенд при этом должен продолжать работать. При размещении на другом сервере потребуются настройка адреса API, разрешённых CORS-источников и возврат <code>index.html</code> для маршрутов Vue Router в режиме History.</p>
+<h2 id="_3">Страницы приложения<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Возможности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/login</code></td>
+<td>Вход по имени пользователя и паролю, переход к регистрации</td>
+</tr>
+<tr>
+<td><code>/register</code></td>
+<td>Регистрация с именем, почтой, паролем и повтором пароля; после успеха переход ко входу</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Количество записей в каталоге и сообщения о недействительной сессии или отсутствии прав</td>
+</tr>
+<tr>
+<td><code>/profile</code></td>
+<td>Просмотр имени пользователя, изменение почты, смена пароля с проверкой текущего пароля; имя доступно только для чтения</td>
+</tr>
+<tr>
+<td><code>/catalog</code></td>
+<td>Вкладки книг, авторов, издательств и категорий; поиск, создание, редактирование и удаление</td>
+</tr>
+<tr>
+<td><code>/rooms</code></td>
+<td>Просмотр, поиск, создание, изменение и удаление читальных залов</td>
+</tr>
+<tr>
+<td><code>/readers</code></td>
+<td>Запись нового читателя, изменение анкеты, перевод, повторное зачисление, перерегистрация, выписка и исключение просроченных; история залов</td>
+</tr>
+<tr>
+<td><code>/copies</code></td>
+<td>Приём экземпляра, просмотр статуса, перевод свободного экземпляра, списание и история перемещений</td>
+</tr>
+<tr>
+<td><code>/loans</code></td>
+<td>Выдача и возврат, поиск, фильтр открытых выдач и счётчики выдач и доступных экземпляров</td>
+</tr>
+<tr>
+<td><code>/analytics</code></td>
+<td>Просрочившие читатели, читатели с редкими книгами, число читателей младше 20 лет, доли по образованию и книги выбранного читателя</td>
+</tr>
+<tr>
+<td><code>/reports</code></td>
+<td>Выбор года и месяца, ежедневная статистика по всем залам или выбранному залу, число записанных читателей по залам</td>
+</tr>
+</tbody>
+</table>
+<p>После смены пароля приложение завершает текущую сессию и предлагает войти заново. Выход также доступен из верхней панели.</p>
+<h2 id="_4">Учётная запись и каталог<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Все пути ниже указаны относительно адреса сервера. Тела запросов и ответы передаются в JSON. Авторизованные запросы содержат <code>Authorization: Token &lt;токен&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Эндпоинт</th>
+<th>Использование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/auth/users/</code></td>
+<td>Регистрация: <code>username</code>, <code>email</code>, <code>password</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/login/</code></td>
+<td>Вход: <code>username</code>, <code>password</code>; получение <code>auth_token</code></td>
+</tr>
+<tr>
+<td>GET, PATCH</td>
+<td><code>/auth/users/me/</code></td>
+<td>Загрузка профиля и изменение <code>email</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/users/set_password/</code></td>
+<td>Смена пароля: <code>current_password</code>, <code>new_password</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/logout/</code></td>
+<td>Завершение сессии</td>
+</tr>
+</tbody>
+</table>
+<p>Для коллекций <code>/api/books/</code>, <code>/api/authors/</code>, <code>/api/publishers/</code>, <code>/api/categories/</code> и <code>/api/rooms/</code> компонент <code>CrudTable</code> использует <code>GET</code> и <code>POST</code>. Для изменения и удаления он обращается к <code>/api/&lt;коллекция&gt;/{id}/</code> методами <code>PATCH</code> и <code>DELETE</code>.</p>
+<p>У книги редактируются название, код, год издания, издательство, авторы и категории. Связи передаются как ID или массивы ID. У издательства заполняются название и описание, у автора — имя, у категории — название, у зала — название, номер и вместимость.</p>
+<h2 id="_5">Библиотечные операции<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Эндпоинт</th>
+<th>Данные или назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/readers/</code>, <code>/api/rooms/</code>, <code>/api/reader-room-history/</code></td>
+<td>Данные страницы читателей и их текущие закрепления</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/readers/register/</code></td>
+<td>Анкета, номер билета и <code>reader_room</code></td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/api/readers/{id}/</code></td>
+<td>Изменение анкеты без номера билета и даты регистрации</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/readers/{id}/transfer/</code>, <code>/api/readers/{id}/enroll/</code></td>
+<td>Перевод или повторная запись с <code>reader_room</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/readers/{id}/reregister/</code></td>
+<td>Перерегистрация; необязательный <code>library_card_number</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/readers/{id}/unregister/</code></td>
+<td>Выписка читателя</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/readers/expel-expired/</code></td>
+<td>Исключение читателей с регистрацией старше года; отображение <code>expelled_count</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/book-copies/</code>, <code>/api/books/</code>, <code>/api/book-copy-room-history/</code>, <code>/api/loans/</code></td>
+<td>Экземпляры, названия книг, история и открытые выдачи</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/book-copies/accept/</code></td>
+<td>Приём экземпляра: <code>book</code>, <code>reader_room</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/book-copies/{id}/transfer/</code></td>
+<td>Перевод экземпляра: <code>reader_room</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/book-copies/{id}/scrap/</code></td>
+<td>Списание экземпляра</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/loans/issue/</code></td>
+<td>Выдача: <code>reader</code>, <code>book_copy</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/loans/{id}/return/</code></td>
+<td>Возврат экземпляра</td>
+</tr>
+</tbody>
+</table>
+<p>Анкета читателя содержит ФИО, серию и номер паспорта, дату рождения, адрес, телефон, образование и признак учёной степени. Номер билета меняется через перерегистрацию. Все идентификаторы для операций выбираются из загруженных списков.</p>
+<h2 id="_6">Аналитика и отчёт<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Эндпоинт</th>
+<th>Отображение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/analytics/overdue-readers/</code></td>
+<td>Читатели с открытой выдачей более месяца назад</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/analytics/rare-book-readers/</code></td>
+<td>Читатели с открытыми выдачами книг, у которых не более двух несписанных экземпляров</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/analytics/young-readers/</code></td>
+<td>Поле <code>count</code> в отдельной карточке</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/analytics/education/</code></td>
+<td>Число активных читателей и доли по образованию и наличию учёной степени</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/readers/{id}/books/</code></td>
+<td>Название, код и год издания книг на руках у выбранного читателя</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/reports/monthly/?year=2026&amp;month=10</code></td>
+<td>Ежедневные значения и число записанных за месяц читателей</td>
+</tr>
+</tbody>
+</table>
+<p>В отчёте используются поля <code>daily_statistics</code> и <code>new_readers</code>. Для ежедневной статистики клиент выбирает общие <code>total_books</code> и <code>total_readers</code> либо <code>books_count</code> и <code>readers_count</code> нужного зала. Показатель записанных читателей учитывает также повторную запись после выписки.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../implementation/" class="btn btn-neutral float-left" title="Реализация"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../verification/" class="btn btn-neutral float-right" title="Проверка работы">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Cubigator/ITMO_ICT_WebDevelopment_2026-2027" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../implementation/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../verification/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
